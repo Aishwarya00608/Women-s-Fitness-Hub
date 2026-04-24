@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Hub For Women</title>
+  <link rel="stylesheet" href="/styles/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .front-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('WorkoutImage.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #0a0101;
+      text-align: center;
+    }
+
+    .front-page h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .front-page form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 300px;
+    }
+
+    .front-page input, .front-page select {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .front-page button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      background: #0b0303;
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .front-page button:hover {
+      background: #f1eced;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(13, 13, 13, 0.7)), url('WorkoutImage.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin: 0;
+      animation: slideIn 1.5s ease-in-out;
+    }
+
+    header h1::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255, 107, 107, 0.5), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: -1;
+    }
+
+    header h1:hover::after {
+      opacity: 1;
+    }
+
+    header p {
+      font-size: 1.5rem;
+      margin: 10px 0 20px;
+      animation: slideIn 1.5s ease-in-out;
+    }
+
+    .cta {
+      background: #ff6b6b;
+      color: #ffffff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      animation: bounce 2s infinite;
+    }
+
+    .cta:hover {
+      background: #ff4757;
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.5);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    nav {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 4.5rem;
+      font-weight: bold;
+      color: #ff6b6b;
+      animation: glow 2s infinite alternate;
+      position: absolute;
+      left: 50%;
+      margin-top: 17%;
+      transform: translateX(-50%);
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b; }
+      to { text-shadow: 0 0 20px #ff4757, 0 0 40px #ff4757; }
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin-left: auto; /* Push nav links to the right */
+    }
+
+    .nav-links li {
+      margin: 0 15px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s ease, transform 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #ff6b6b;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links a:hover {
+      color: #ff6b6b;
+      transform: translateY(-5px);
+    }
+
+    .section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: slideIn 1s ease-in-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .grid {
+      display: flex;
+      justify-content: center;
+      align-items:flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding:20px;
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      flex:1 1 300px;
+      min-width:300px;
+      max-width:400px;
+
+    }
+
+    .card {
+        background: #2a2a2a;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.5);
+  height: 100%; /* Ensure all cards have the same height */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    }
+
+    .card::before {
+      content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 300%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+    
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(255, 107, 107, 0.5);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin: 15px 0;
+    }
+
+    .card p {
+      font-size: 1.2rem;
+      color: #cccccc;
+    }
+
+    footer {
+      background: #000000;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      transition: background 0.3s ease;
+    }
+
+    footer:hover {
+      background: #111111;
+    }
+    .video-container {
+     margin-top: 10px;
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; 
+      overflow: hidden;
+      border-radius: 10px
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .card .video-container {
+      margin-top: 10px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+    card:hover img {
+      transform: scale(1.1);
+    }
+    .bmi-calculator {
+      padding: 50px 20px;
+      text-align: center;
+      background: #2a2a2a;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 500px;
+    }
+
+    .bmi-calculator h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .bmi-calculator input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin: 10px 0;
+      width: 80%;
+      font-size: 1rem;
+    }
+
+    .bmi-calculator button {
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: none;
+      background: #ff6b6b;
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .bmi-calculator button:hover {
+      background: #ff4757;
+    }
+
+    .bmi-result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    .bmi-suggestion {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #ff6b6b;
+    }
+    #water-tracker {
+  padding: 50px 20px;
+  text-align: center;
+  background: #2a2a2a;
+  border-radius: 10px;
+  margin: 20px auto;
+  max-width: 500px;
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.5);
+}
+
+#water-tracker h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ff6b6b;
+}
+
+#water-tracker button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  background: #ff6b6b;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#water-tracker button:hover {
+  background: #ff4757;
+  transform: scale(1.05);
+}
+
+#totalWater {
+  font-size: 1.5rem;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+#workout-log {
+  padding: 50px 20px;
+  text-align: center;
+  background: #2a2a2a;
+  border-radius: 10px;
+  margin: 20px auto;
+  max-width: 600px;
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.5);
+}
+
+#workout-log h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ff6b6b;
+}
+
+#workoutForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#workoutForm input {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1rem;
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+#workoutForm button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  background: #ff6b6b;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#workoutForm button:hover {
+  background: #ff4757;
+  transform: scale(1.05);
+}
+
+#workoutHistory {
+  margin-top: 20px;
+  text-align: left;
+}
+
+#workoutHistory p {
+  font-size: 1.2rem;
+  color: #cccccc;
+  padding: 10px;
+  background: #1a1a1a;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+/* Style for the music card button */
+#playMusic {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  background: #ff6b6b;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  margin-top: 10px;
+}
+
+#playMusic:hover {
+  background: #ff4757;
+  transform: scale(1.05);
+}
+/* Style for music cards */
+#music .card {
+  background: #2a2a2a;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.5);
+}
+
+#music .card img {
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+#music .card:hover img {
+  transform: scale(1.05);
+}
+
+#music .card h3 {
+  font-size: 1.8rem;
+  margin: 15px 0;
+}
+
+#music .card p {
+  font-size: 1.2rem;
+  color: #cccccc;
+}
+
+/* Style for music buttons */
+.playMusic {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  background: #ff6b6b;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  margin-top: 10px;
+}
+
+.playMusic:hover {
+  background: #ff4757;
+  transform: scale(1.05);
+}
+  </style>
+</head>
+<body>
+    <div class="front-page" id="frontPage">
+        <h1>Welcome to Fitness Hub</h1>
+        <form id="userForm">
+          <input type="text" id="name" placeholder="Your Name" required>
+          <input type="number" id="age" placeholder="Your Age" required>
+          <select id="workoutPreference" required>
+            <option value="">Select Workout Preference</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <button type="submit">Get Started</button>
+        </form>
+      </div>
+      <div id="mainContent" style="display: none;">
+  <header>
+    <nav>
+      <div class="logo">Fitness Hub</div>
+      <ul class="nav-links">
+        <li><a href="#workouts">Workouts</a></li>
+        <li><a href="#diets">Diets</a></li>
+        <li><a href="#protein">Protein Intake</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <h1>Transform Your Body</h1>
+      <p>Your ultimate guide to fitness and nutrition.</p>
+      <a href="#workouts" class="cta">Get Started</a>
+    </div>
+  </header>
+  <section id="bmi" class="bmi-calculator">
+    <h2>BMI Calculator</h2>
+    <input type="number" id="height" placeholder="Height in cm" required>
+    <input type="number" id="weight" placeholder="Weight in kg" required>
+    <button onclick="calculateBMI()">Calculate BMI</button>
+    <div class="bmi-result" id="bmiResult"></div>
+    <div class="bmi-suggestion" id="bmiSuggestion"></div>
+  </section>
+ 
+
+  <section id="workouts" class="section">
+    <h2>Workout Plans</h2>
+    <div class="grid">
+      
+        <div class="card">
+          
+          <h3>Beginner Plan</h3>
+          <p>Perfect for those just starting out.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/p3HGS6iZEyg" allowfullscreen></iframe>
+          </div>
+        </div>
+      
+        <div class="card">
+          
+          <h3>Intermediate Plan</h3>
+          <p>Take your fitness to the next level.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/cbKkB3POqaY" allowfullscreen></iframe>
+          </div>
+        </div>
+      
+      
+        <div class="card">
+          
+          <h3>Advanced Plan</h3>
+          <p>For seasoned fitness enthusiasts.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/SixW8C57SUw" allowfullscreen></iframe>
+          </div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section id="diets" class="section">
+    <h2>Diet Plans</h2>
+    <div class="grid">
+      
+        <div class="card">
+          
+          <h3>Weight Loss</h3>
+          <p>Healthy meals to shed those extra pounds.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/JlMtsyXkxQE" allowfullscreen></iframe>
+          </div>
+        </div>
+      
+      
+        <div class="card">
+          
+          <h3>Healthy Skin</h3>
+          <p>Good food for healthy skin.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/h_zc4u4zL2Q" allowfullscreen></iframe>
+          </div>
+        </div>
+     
+      
+        <div class="card">
+          
+          <h3>Balanced Diet</h3>
+          <p>Maintain a healthy lifestyle.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/81G22t2UHxA" allowfullscreen></iframe>
+          </div>
+        </div>
+     
+    </div>
+  </section>
+
+  <section id="protein" class="section">
+    <h2>Protein Intake</h2>
+    <div class="grid">
+      <a href="https://www.guardian.in/collections/whey-protein" class="card-link">
+        <div class="card">
+          
+          <h3>Whey Protein</h3>
+          <p>Great for post-workout recovery.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/nSjmHzpwGiA" allowfullscreen></iframe>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.healthline.com/nutrition/protein-for-vegans-vegetarians" class="card-link">
+        <div class="card">
+          
+          <h3>Plant-Based Protein</h3>
+          <p>Ideal for vegans and vegetarians.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/C0QBo74mhug" allowfullscreen></iframe>
+          </div>
+        </div>
+      </a>
+      <a href="https://www.webmd.com/vitamins/ai/ingredientmono-1575/casein-protein" class="card-link">
+        <div class="card">
+          
+          <h3>Casein Protein</h3>
+          <p>Slow-digesting protein for overnight recovery.</p>
+          <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/8Dod0D-DJ4U" allowfullscreen></iframe>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+  <!-- Water Intake Tracker -->
+<section id="water-tracker">
+    <h2>Water Intake Tracker</h2>
+    <button onclick="logWater()">Log 1 Glass (250ml)</button>
+    <p>Total Water Intake: <span id="totalWater">0</span> ml</p>
+  </section>
+  
+  <!-- Workout Logging -->
+  <section id="workout-log">
+    <h2>Log Your Workout</h2>
+    <form id="workoutForm">
+      <input type="text" id="exercise" placeholder="Exercise Name" required>
+      <input type="number" id="duration" placeholder="Duration (minutes)" required>
+      <input type="number" id="calories" placeholder="Calories Burned" required>
+      <button type="submit">Log Workout</button>
+    </form>
+    <div id="workoutHistory"></div>
+  </section>
+  
+ 
+  
+
+<!-- Music Cards Section -->
+<section id="music" class="section">
+    <h2>Workout Music</h2>
+    <div class="grid">
+      <!-- Card 1: Lofi Hip Hop -->
+      <div class="card">
+        <img src="images/lofi.jpg" alt="Lofi Hip Hop">
+        <h3>Lofi Hip Hop</h3>
+        <p>Relaxing beats for light workouts.</p>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/jfKfPfyJRdk" allowfullscreen></iframe>
+        </div>
+        <button class="playMusic" data-category="lofi">Play Lofi</button>
+      </div>
+  
+      <!-- Card 2: EDM Workout -->
+      <div class="card">
+        <img src="images/edm.jpg" alt="EDM Workout">
+        <h3>EDM Workout</h3>
+        <p>High-energy beats for intense workouts.</p>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/Ncu0A9dtieU" allowfullscreen></iframe>
+        </div>
+        <button class="playMusic" data-category="edm">Play EDM</button>
+      </div>
+  
+      <!-- Card 3: Rock Workout -->
+      <div class="card">
+        <img src="images/rock.jpg" alt="Rock Workout">
+        <h3>Rock Workout</h3>
+        <p>Powerful rock anthems for motivation.</p>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/4xDzrJKXOOY" allowfullscreen></iframe>
+        </div>
+        <button class="playMusic" data-category="rock">Play Rock</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>&copy; VMEG | TEAM NO:55 | FITNESS HUB</p>
+  </footer>
+
+  <script src="/scripts/script.js"></script>
+  <script>
+    document.getElementById('userForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+  
+      // Get user details
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const workoutPreference = document.getElementById('workoutPreference').value;
+  
+      // Store user details (you can also send this to a server)
+      localStorage.setItem('userName', name);
+      localStorage.setItem('userAge', age);
+      localStorage.setItem('workoutPreference', workoutPreference);
+  
+      // Hide front page and show main content
+      document.getElementById('frontPage').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+  
+      // Initialize fitness tracker chart
+      //initializeFitnessTracker();
+    });
+  
+    
+  
+    function calculateBMI() {
+      const height = parseFloat(document.getElementById('height').value) / 100; // Convert cm to meters
+      const weight = parseFloat(document.getElementById('weight').value);
+  
+      if (isNaN(height) || isNaN(weight)) {
+        alert("Please enter valid height and weight.");
+        return;
+      }
+  
+      const bmi = (weight / (height * height)).toFixed(2);
+      document.getElementById('bmiResult').innerHTML = `Your BMI: <strong>${bmi}</strong>`;
+  
+      let suggestion = "";
+      if (bmi < 18.5) {
+        suggestion = "Underweight - Focus on a calorie surplus diet and strength training.";
+      } else if (bmi >= 18.5 && bmi < 24.9) {
+        suggestion = "Normal weight - Maintain a balanced diet and regular exercise.";
+      } else if (bmi >= 25 && bmi < 29.9) {
+        suggestion = "Overweight - Focus on a calorie deficit diet and cardio workouts.";
+      } else {
+        suggestion = "Obese - Consult a doctor and focus on a structured weight loss plan.";
+      }
+  
+      document.getElementById('bmiSuggestion').innerHTML = suggestion;
+    }
+  
+    // Water Intake Tracker
+    let totalWater = 0;
+    function logWater() {
+      totalWater += 250;
+      document.getElementById('totalWater').textContent = totalWater;
+    }
+  
+    // Workout Logging
+    document.getElementById('workoutForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const exercise = document.getElementById('exercise').value;
+      const duration = document.getElementById('duration').value;
+      const calories = document.getElementById('calories').value;
+  
+      const workoutEntry = `<p>${exercise}: ${duration} minutes, ${calories} calories burned</p>`;
+      document.getElementById('workoutHistory').innerHTML += workoutEntry;
+    });
+  
+   
+  
+    // Music Suggestion Functionality
+    document.getElementById('playMusic').addEventListener('click', function (event) {
+      event.preventDefault(); // Prevent default link behavior
+      const musicLinks = [
+        "https://www.youtube.com/embed/jfKfPfyJRdk", // Lofi Hip Hop Radio
+        "https://www.youtube.com/embed/Ncu0A9dtieU", // EDM Workout Music
+        "https://www.youtube.com/embed/4xDzrJKXOOY"  // Rock Workout Music
+      ];
+  
+      // Randomly select a music link
+      const randomMusic = musicLinks[Math.floor(Math.random() * musicLinks.length)];
+  
+      // Update the iframe source with the selected music
+      const iframe = document.querySelector('.card .video-container iframe');
+      iframe.src = randomMusic;
+  
+      alert("Enjoy your workout with this playlist!");
+    });
+    // Music Suggestion Functionality
+const musicCategories = {
+  lofi: [
+    "https://www.youtube.com/embed/jfKfPfyJRdk", // Lofi Hip Hop Radio
+  ],
+  edm: [
+    "https://www.youtube.com/embed/Ncu0A9dtieU", // EDM Workout Music
+  ],
+  rock: [
+    "https://www.youtube.com/embed/4xDzrJKXOOY", // Rock Workout Music
+  ],
+};
+
+// Add event listeners to all "Play Music" buttons
+document.querySelectorAll('.playMusic').forEach((button) => {
+  button.addEventListener('click', function (event) {
+    event.preventDefault(); // Prevent default button behavior
+
+    // Get the category from the button's data attribute
+    const category = this.getAttribute('data-category');
+
+    // Get a random song from the selected category
+    const randomSong = musicCategories[category][Math.floor(Math.random() * musicCategories[category].length)];
+
+    // Find the iframe in the same card and update its source
+    const iframe = this.closest('.card').querySelector('.video-container iframe');
+    iframe.src = randomSong;
+
+    alert(`Now playing: ${category} music!`);
+  });
+});
+  </script>
+</body>
+</html>
